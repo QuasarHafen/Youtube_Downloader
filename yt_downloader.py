@@ -1,9 +1,12 @@
+import os
 import yt_dlp
 
 def download_yt_video(url):
+    os.makedirs('Videos', exist_ok=True)
     ydl_opts = {
         'format': 'bestvideo[height<=1080]',
         'noplaylist': True,
+        'outtmpl': 'Videos/%(title)s.%(ext)s',
     }
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
         ydl.download([url])
